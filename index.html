@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Cartica para mi amorcito</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Georgia', serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            background-color: #fff;
+            background-image: radial-gradient(rgba(15, 10, 12, 0.829) 1.5px, transparent 1.5px);
+            background-size: 30px 30px;
+            background-position: center;
+        }
+
+        .container {
+            position: relative;
+            width: 430px;
+            height: 630px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .portada,
+        .decoracion-texto {
+            transition: transform 1s ease, opacity 1s ease;
+        }
+
+        .portada.caida,
+        .decoracion-texto.caida {
+            transform: translateY(150%) rotate(15deg);
+            opacity: 0;
+        }
+
+        .portada {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 30px;
+            overflow: hidden;
+            z-index: 3;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.9);
+
+            background-image: url("https://i.ibb.co/HDZcM1Rr/IMG-20230414-221439-011-Original.jpg");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+}
+        .portada img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            image-rendering: auto;
+        }
+
+        .carta {
+            background: #e4a6d4;
+            width: 100%;
+            height: 100%;
+            border-radius: 30px;
+            border: 1px solid #e4a6d4;
+            padding: 30px 25px 40px;
+            text-align: justify;
+            font-size: 13px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            position: relative;
+            z-index: 1;
+        }
+
+        .carta::before {
+            content: "✧";
+            display: block;
+            text-align: center;
+            font-size: 18px;
+            margin-bottom: 8px;
+            color: #888;
+        }
+
+        .titulo {
+            text-align: center;
+            font-size: 11px;
+            margin-bottom: 15px;
+            color: #555;
+        }
+
+        .decoracion-texto {
+            position: absolute;
+            top: -50px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 20px;
+            color: #ec89b5;
+            font-weight: bold;
+            font-family: 'Comic Sans MS', cursive;
+            z-index: 4;
+            cursor: pointer;
+            text-shadow: 1px 1px 2px #fff;
+        }
+
+        .boton-reiniciar {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 5;
+            background-color: #548a9b;
+            color: #f1f1f1;
+            border: none;
+            padding: 10px 20px;
+            font-size: 14px;
+            font-family: 'Comic Sans MS', cursive;
+            border-radius: 20px;
+            cursor: pointer;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            display: none;
+        }
+
+        .boton-reiniciar.visible {
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- CARTA -->
+        <div class="carta">
+            <div class="titulo">PARA MI PAUCITA C:</div>
+
+            <p>
+                Mi niña preciosa, no sabes lo lindo que es ser parte de tu vida, gracias por cada sonrisa, gracias por 
+                ser la mujer que me hace salir adelante con todo y mis errorcitos. No hay nada en este mundo como estar
+                de espositos junto a ti mi niña hermosita y te juro que nunca me habría imaginado estar con alguien tan 
+                increíble y tan buena mujer como lo eres tú mi niña preciosa.
+            </p>
+
+            <p>
+                Eres la mujer por la que daría mi corazón si fuera necesario, eres esa persona con la que siempre me 
+                sentiré millonario, porque te juro que estar contigo es como si me hubiera ganado la lotería, es como si
+                estuviera tocando el cielo con las mismísimas manos y eso mi bella Paulita Shepulveda me tiene lo más de 
+                contentico.
+            </p>
+
+            <p>
+                Gracias y mil gracias, por ser la mujer a la que quiero a mi lado para toda toda mi vida, eres todo lo que 
+                de pequeño soñé. Te amo en esta y en todas las vidas mi pequeña esposita, gracias de verdad mi amorcito, 
+                gracias por todo y perdóname por algunas veces ser un patán contigo mi amor. Te amo infinitamente mi reinita
+                preciosita, eres más de lo que le puedo pedir a la vida c: .
+            </p>
+
+            <p style="text-align: center; margin-top: 1em;">
+                <em>Con cariño, 
+             Tu principito c;</em>
+            </p>
+        </div>
+
+        <!-- PORTADA (IMAGEN CORRECTA) -->
+        <div class="portada" id="portada" onclick="ocultarImagen()"></div>
+
+        <div class="decoracion-texto" id="decoracion">CARTA DE AMOR</div>
+
+        <button class="boton-reiniciar" id="btnReset" onclick="reiniciar()">♡ Reiniciar ♡</button>
+
+    </div>
+
+    <script>
+        function ocultarImagen() {
+            document.getElementById('portada').classList.add('caida');
+            document.getElementById('decoracion').classList.add('caida');
+            document.getElementById('btnReset').classList.add('visible');
+        }
+
+        function reiniciar() {
+            document.getElementById('portada').classList.remove('caida');
+            document.getElementById('decoracion').classList.remove('caida');
+            document.getElementById('btnReset').classList.remove('visible');
+        }
+    </script>
+
+</body>
+</html>
